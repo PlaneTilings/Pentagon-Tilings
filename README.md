@@ -78,11 +78,3 @@ python3 -B automatic.py stage4 --input joint/stage3.json.xz --out final --worker
 ```
 
 The default sweep uses the supplementary proof library included in the workbench. Add `--fresh-only` to the sweep command to search without those deductions. Time limits can change the number of branches passed to later stages. A timeout leaves a case open. Inspect `final/summary.json` for `open_groups` and `open_leaves`. Both are zero in the published computation.
-
-## 中文使用说明
-
-只浏览分类结果时，下载上方的网页压缩包，完整解压后打开 `index.html` 即可。交互图可单独下载 HTML 文件，用浏览器打开。
-
-复核证明或重新计算时，请从 [Releases](https://github.com/PlaneTilings/Pentagon-Tilings/releases) 下载完整工作台。查询界面和基础检查需要 Python 3.10 或更高版本。完整计算建议使用 Linux 或 Windows 的 WSL，按上文安装 G++、GMP、SageMath 及数值计算库。所有命令都在解压后的工作台根目录运行。
-
-核对论文数据请按 **Verify the published computation** 执行。在新目录重新求解请按 **Recompute in new directories** 执行。各步计数可能随计算时间上限而变化。论文所附计算的最终未决组数和未决子域数均为 0。
