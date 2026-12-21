@@ -7,7 +7,7 @@ Companion files for the paper *Tilings of the Plane by Congruent Pentagons*. The
 | [Classification data (PDF)](Pentagon_Classification_Data.pdf) | Linked classification tables and the geometric proof for the final subdomain | Open in a PDF reader. |
 | [Offline results browser (ZIP)](https://github.com/PlaneTilings/Pentagon-Tilings/raw/refs/heads/main/Pentagon_Classification_Web.zip) | Searchable results, CSV tables and exact parameters for the 25 representatives | Extract all files and open `index.html` in a browser. |
 | [Pentagon moduli (HTML)](https://github.com/PlaneTilings/Pentagon-Tilings/raw/refs/heads/main/Pentagons_Moduli.html) | Interactive diagrams of fundamental domains and tori | Download the HTML file and open it locally. |
-| [Concave Pentagon AVC Workbench (ZIP)](https://github.com/PlaneTilings/Pentagon-Tilings/releases/download/v1.0.1/Concave_Pentagon_AVC_Workbench.zip) | Python and C++ source code, input data, proof records, verification tools and solver | Extract the entire archive. See the instructions below. |
+| [Concave Pentagon AVC Workbench (ZIP)](https://github.com/PlaneTilings/Pentagon-Tilings/releases/download/v1.0.0/Concave_Pentagon_AVC_Workbench.zip) | Python and C++ source code, input data, proof records, verification tools and solver | Extract the entire archive. See the instructions below. |
 
 **For computation, download the workbench from [Releases](https://github.com/PlaneTilings/Pentagon-Tilings/releases).** It contains all required project files. GitHub's automatic source archives contain the repository files only.
 
