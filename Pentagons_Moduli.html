@@ -1195,7 +1195,7 @@ const subscripts = '₀₁₂₃₄₅₆₇₈₉';
 const axisLabels = { u: 'u', v: 'v', x: 'X', y: 'Y', rho: 't', t: 't', im: 'Y' };
 const cornerAngles = { 16: Math.PI / 6, 17: Math.PI / 4, 18: Math.PI / 3 };
 
-const compactRatios = { 24: 'ℓ₄/(ℓ₃+ℓ₄)', 25: 'ℓ₁/(ℓ₁+ℓ₄)' };
+const compactRatios = { 24: 'ℓ₄/(ℓ₃+ℓ₄)', 25: 'ℓ₁/(ℓ₁+ℓ₅)' };
 const exactEndpointLabels = {
   '\\beta_6': 'arccos((1−√17)/4)/π',
   '\\beta_7': 'arccos((1−√5)/2)/π',
@@ -1645,7 +1645,7 @@ const det = ([x, y], [a, b]) => x * b - y * a;
 const rectangularFamilies = new Set([7, 8, 9, 11, 12, 13, 19, 20, 21, 22, 23, 24]);
 
 
-// Convert the active branch’s period basis to the marked basis in Table 6.
+// Convert the active branch’s period basis to the marked basis in Table 7.
 function markedBasis(id, [u, v]) {
   switch (id) {
     case 'c03': return [u, difference(v, u)];
@@ -2311,41 +2311,41 @@ return {palette};
 modules['refs'] = (() => {
 // Angles in the example parameters are in degrees.
 const plateParams={
-  c01: {"x":0.006284281172527715,"y":1.75,"rho":1.5,"u":-0.12911000947636916,"v":0.34285714285714286},
-  c02: {"im":1,"t":1,"u":-0.6226186376263928,"v":0.12261863762639277},
+  c01: {"x":1.05,"y":1.25,"rho":0.7,"u":-0.2556,"v":0.472},
+  c02: {"im":5/9,"t":0.75,"u":-0.6,"v":0.2},
   c03: {"p":0.3},
   c04: {"a":140,"t":1.8571428571428572},
-  c05: {"a":120,"t":0.5},
-  c06: {"p":40},
-  c07: {"p":134.15667975940016},
-  c08: {"p":112},
-  c09: {"p":106.12773452739688},
-  c10: {"p":0.5},
-  c11: {"p":0.25},
+  c05: {"a":111,"t":0.5},
+  c06: {"p":55},
+  c07: {"p":161.6386812079826},
+  c08: {"p":106},
+  c09: {"p":98},
+  c10: {"p":0.39},
+  c11: {"p":0.064},
   c12: {"p":0.35583986902158166},
   c13: {"p":120},
   c14: {},
   c15: {},
-  n01: {"x":-0.041222952681711195,"y":1.1428004969654628,"rho":0.6666666666666666,"u":-0.20193308576781702,"v":0.6995167285580458},
-  n02: {"x":0.8310418311900324,"y":0.7662331321981982,"rho":-0.3734599723482936,"u":0.35083720453539485,"v":0.46506338552572524},
-  n03: {"im":5.441553054498941,"t":0.9554096625192918,"u":-0.07612046748871315,"v":0.11344492306741878},
-  n04: {"im":2.6651375152790906,"t":-2.857142857142857,"u":-1.1659021841984871,"v":-0.13453816740035918},
+  n01: {"x":1.05,"y":1.25,"rho":0.5,"u":0.168,"v":0.44},
+  n02: {"x":1.05,"y":1.25,"rho":-0.63,"u":0.3772,"v":0.136},
+  n03: {"im":5/9,"t":0.8,"u":-0.6,"v":-0.25},
+  n04: {"im":5/9,"t":-1/3,"u":-0.35,"v":-0.4},
   n05: {"a":240,"t":0.85},
   n06: {"a":66,"t":1.2},
   n07: {"a":19.106605350869092,"t":0.7637626158259734},
   n08: {"a":30,"t":0.7071067811865476},
   n09: {"a":40.893394649130904,"t":0.6614378277661477},
-  n10: {"p":115},
-  n11: {"p":124.12010939923938},
-  n12: {"p":75},
-  n13: {"p":75},
+  n10: {"p":125},
+  n11: {"p":126.43172483073857},
+  n12: {"p":74},
+  n13: {"p":82},
   n14: {"p":67.5},
-  n15: {"p":30},
+  n15: {"p":24},
   n16: {"p":29.646063443554297},
-  n17: {"p":69.10308832242112},
+  n17: {"p":65},
   n18: {"p":45.08176834020698},
-  n19: {"p":0.08333333333333333},
-  n20: {"p":6.242640687119286},
+  n19: {"p":0.15},
+  n20: {"p":2+3*Math.SQRT2},
   n21: {"p":4},
 };
 
@@ -2388,7 +2388,7 @@ const systems=Object.fromEntries(rows.map(row=>[row.id,row]));
 for(const r of rows){
  const i=r.id;
  r.refs=Object.keys(atlasCases).filter(k=>atlasCases[k].G===i);
- r.ref=({13:'n14',2:'n04',16:'n07',17:'n08'})[i]||r.refs[0];
+ r.ref=r.refs[0];
  r.angle=r.names[0].startsWith('α');
  r.keys=r.dim===1?['p']:r.dim===2?['a','t']:i===1?['x','y','rho','u','v']:i===2?['im','t','u','v']:[];
  if(r.dim===1){
@@ -3008,7 +3008,7 @@ return {makeTorus};
 })();
 modules['formulas'] = (() => {
 // Family labels follow Table 1.
-// The marked periods follow Section 7 and Table 6.
+// The marked periods follow Table 7 and Appendix B.
 function proofFor(id) {
   const parts = [];
   const p = text => parts.push('<p>' + text + '</p>');
@@ -3039,7 +3039,7 @@ function proofFor(id) {
       eq('U = S₃ − S₁, V = S₄ + S₅ − S₁ − S₂');
       p('Take S₁ = 0, U = 1 and τ = V/U. Writing S₅ = u + vτ gives');
       eq('S₃ = 1, S₄ = 1 + t(u + vτ)', 'S₂ = 1 + (1 + t)(u + vτ) − τ');
-      p('For example, fix τ and take W = (1 + τ)/4. For −1 &lt; t &lt; 0 the only reflex vertex is S₄. For 0 &lt; t &lt; 1 it is S₃. In (7.1) the relevant determinants are positive.');
+      p('For example, fix τ and take W = (1 + τ)/4. For −1 &lt; t &lt; 0 the only reflex vertex is S₄. For 0 &lt; t &lt; 1 it is S₃. In (B.1) the relevant determinants are positive.');
       eq('D₄₁₂ = (3 + t)Y/4, D₃₅₁ = Y/4');
       p('The vertices move continuously through t = 0, where S₃ = S₄ and l₃ = 0. The limiting quadrilateral is excluded from the space of simple pentagons.');
       p('An orientation-preserving linear map preserves parallelism and the half-turn construction. Fixing X and Y leaves t, u and v independent. The dimension drops from 5 to 3.');
@@ -3050,7 +3050,7 @@ function proofFor(id) {
       p('Take S₁ = 0 and S₅ = 1. The two paths to S₃ give');
       eq('l₁ = √(1 + 4s²) / [2 sin(θ/2)]', 'S₃ = 1 − 2is, S₄ = 1 + ' + exp('−iθ'), 'S₂ = S₃ / (1 − ' + exp('−iθ') + ')');
       eq('U = −S₃S₄, V = U + S₂ − S₃ − S₄', 'τ = 1 + (S₂ − S₃ − S₄) / (−S₃S₄)', '= 1 + 1/(1 + 4s²) + i(1 + 8s²)/[2s(1 + 4s²)]');
-      p('<span class="reim">Here Y &gt; 0.</span> Eliminating s gives the two cubic arcs in (7.5).');
+      p('<span class="reim">Here Y &gt; 0.</span> Eliminating s gives the two cubic arcs in (B.5).');
       eq('(X − 1)|τ − 3|² = Y²', '6/5 &lt; X &lt; 2, X ≠ 3/2');
       p('Since 4s² = 1/(<span class="reim">X</span> − 1) − 1, a fixed τ allows at most two values of θ. The dimension drops from 1 to 0.');
       arc('₁','₂','₃');
@@ -3060,7 +3060,7 @@ function proofFor(id) {
       p('Set t = l₁ and h = α₄/2. Rotating the five directed sides through h and using closure gives');
       eq('0 < t < 1, q = tan h = (1 + t)/(2 − t)', 'l₂ = (1 − t) sin h + t cos h', 'z = ' + exp('2ih') + ' = (1 + iq)/(1 − iq)');
       eq('U = 1 + i + [t − i(1 − t)]z', 'V = i(2 + t + 2tz) − 2U, τ = V/U');
-      p('Set u = 2t − 1. <span class="reim">Here Y &gt; 0.</span> Eliminating u gives the quartic arc in (7.8).');
+      p('Set u = 2t − 1. <span class="reim">Here Y &gt; 0.</span> Eliminating u gives the quartic arc in (B.8).');
       eq('τ = −3/2 + 3i(7 − u²) / [2(9 − u² + 2iu)]', '(3 + 32Y − 12|τ + 3/2|²)|τ + 3/2|² = 24Y²', '3|X + 3/2| &lt; 3Y − 2|τ + 3/2|²');
       p('The ratio determines u = 3(X + 3/2)/(3Y − 2|τ + 3/2|²) and hence t uniquely. The dimension drops from 1 to 0. Taking S₄ = 0 and S₅ = 1 gives');
       eq('S₃ = (1 − t)' + exp('iα₄') + ' = x + iy', 'x = (1 − t)(1 − q²)/(1 + q²)', 'y = 2q(1 − t)/(1 + q²)');
@@ -3070,7 +3070,7 @@ function proofFor(id) {
       trig('α₄', 'π/2 < θ < π', 'α₁ = 2θ − π, α₂ = 3π/2 − θ, α₃ = 2π − 2θ');
       p('Take S₅ = 0 and S₁ = 1. Separating the real and imaginary parts of the closure equation gives');
       eq('4s² + 3s − 3 = 0, l₄ = −(1 + 4s)c', 's = (√57 − 3)/8, θ = π − arcsin s');
-      p('For the reflected pattern of Figure 2, the two displacements P and Q give the marked ratio in (7.13).');
+      p('For the reflected pattern of Figure 2, the two displacements P and Q give the marked ratio in (B.13).');
       eq('P = 1 + 4s + ic(3 + 4s)', 'Q = −(s + 3)/2 + 3ic(1 + 2s)', 'τ = τ<sub>∗</sub> = <span style="text-decoration:overline">Q/P</span> − 2', '= −[79 + 9s + 6ic(9 + 2s)] / [2(25 + 8s)]');
       p('The reduced ratio w = −1/(1 + τ<sub>∗</sub>) = X<sub>ℱ</sub> + iY<sub>ℱ</sub> satisfies 0 &lt; X<sub>ℱ</sub> &lt; 1/2 and |w| > 1. The torus has no rectangular or rhombic period basis.');
       p('The pentagon is unique. The dimension is 0 both before and after fixing the domain.');
@@ -3079,7 +3079,7 @@ function proofFor(id) {
       eq('l₂ = l₄ = l₅ = 1, l₃ = 2, α₅ = π/2', '2α₁ + α₄ = 2α₂ + α₅ = α₃ + 2α₄ = 2π');
       p('The angle sum and the closure equation give, in turn,');
       eq('(α₁, α₂, α₃, α₄, α₅) = (7π/12, 3π/4, π/3, 5π/6, π/2)', 'l₁ = ' + exp('iπ/12') + ' + ' + exp('−iπ/12') + ' = √(2 + √3)');
-      p('Taking the periods of the two six-tile strips as in Section 7.5 gives a rectangle.');
+      p('Taking the periods of the two six-tile strips as in Appendix B.5 gives a rectangle.');
       eq('U = −i(1 + √3), V = 6 + 3√3', 'τ = V/U = 3(1 + √3)i/2');
       p('The pentagon is unique. The dimension is 0 both before and after fixing the domain.');
       break;
@@ -3088,8 +3088,9 @@ function proofFor(id) {
       trig('α₂', '(t − 1)s = (t + 2)c, l₂ = (t + 1)c + ts', '1 < q = tan θ < 1 + √2, t = (q + 2)/(q − 1)');
       p('Take S₁ = 0 and S₂ = t. Dividing the periods gives');
       eq('τ = V/U = (q² − 1 + 6iq) / [q(q + 8 + 3i)]', '(τ − 1)q² + [(8 + 3i)τ − 6i]q + 1 = 0');
-      p('<span class="reim">Since Y &gt; 0, the imaginary part gives q = (6 − 3 X − 8 Y)/Y.</span> Substitution yields the cubic arc in (7.7).');
+      p('<span class="reim">Since Y &gt; 0, the imaginary part gives q = (6 − 3 X − 8 Y)/Y.</span> Substitution yields the cubic arc in (B.7).');
       eq('(3X + 8Y − 3)|τ − 2|² = 24Y²', 'Y &lt; 6 − 3X − 8Y &lt; (1 + √2)Y');
+      eq('Figure 6  t = 4, q = 2, τ = (66 + 111i)/218', 'τ<sub>ℱ</sub> = 1 − 1/τ = (7 + 74i)/51');
       p('Fixing τ determines q uniquely. The dimension drops from 1 to 0.');
       line('₁','₂','₃','l₁/l₃ = t/(1 + t)');
       break;
@@ -3144,11 +3145,11 @@ function proofFor(id) {
         eq('2ts² + (2 − t)s − t − 1/2 = 0', 's = (1 + 2t)/[√(4 + 9t²) + 2 − t]', 'l₄ = −tc(1 + 2s)');
         rectangle('|U|² = (1 + 2s)²/[2(1 − s)]', '−2s(1 + s)(5 − 8s²)/[c(1 + 2s)²]');
       }
-      eq('λ₀ = √[(2√13 − 5)/3] (7.11)');
+      eq('λ₀ = √[(2√13 − 5)/3] (B.11)');
       if (first) {
         eq('λ₀ < <span class="reim">Y</span> < √(8√3)/3');
       } else {
-        p('The maximum in (7.12) occurs at the unique root σ in (1/4, 1/2) of the following polynomial.');
+        p('The maximum in (B.12) occurs at the unique root σ in (1/4, 1/2) of the following polynomial.');
         eq('16σ⁵ + 8σ⁴ − 14σ³ − 19σ² − 5σ + 5 = 0', 'λ<sub>max</sub> = 2σ(1 + σ)(5 − 8σ²) / [(1 + 2σ)²√(1 − σ²)]', 'λ₀ < <span class="reim">Y</span> ≤ λ<sub>max</sub>');
       }
       p('Since <span class="reim">Y²</span> is a nonconstant rational function of s, a fixed <span class="reim">Y</span> admits finitely many values of s and t. The dimension drops from 1 to 0. With q = tan(θ/2), the locus of S₂ = x + iy has the rational parametrisation');
@@ -3202,9 +3203,11 @@ function proofFor(id) {
       p('Taking squared moduli in the closure equation gives');
       eq('4c² + 2(1 + t)c − t − 6 = 0', 'c = [√(t² + 6t + 25) − 1 − t]/4');
       rectangle('|U|² = t² / [sin²(θ/2)(1 + 4s²)]', 's(1 + 4s²)');
-      p('Let t<sub>∗</sub> be the unique positive root of t³ + 5t² − t − 1 = 0. The range in (7.6) is');
+      p('Let t<sub>∗</sub> be the unique positive root of t³ + 5t² − t − 1 = 0. The range in (B.6) is');
       eq('λ<sub>∗</sub> < <span class="reim">Y</span> < 2√3', 'λ<sub>∗</sub> = (5 − 1/t<sub>∗</sub>²)√(1 − 1/(4t<sub>∗</sub>²))');
-      isolated(); line('₄','₅','₁','l₄/l₁ = t/(1 + t)');
+      eq('Figure 6  t = 2 + 3√2, θ = π/4, τ = τ<sub>ℱ</sub> = 3i/√2');
+      p('The marked ratio determines the shape up to similarity. The dimension drops from 1 to 0.');
+      line('₄','₅','₁','l₄/l₁ = t/(1 + t)');
       break;
     case 4:
       eq('l₂ = l₃ = 1, l₄ = l₅ = t', 'α₃ = α₅ = π/2, θ = α₄');
@@ -3237,7 +3240,7 @@ function proofFor(id) {
       eq('tan φ = (1 + 5t²)/[t(3 − t²)]', 'l₂ = sin(φ − θ)/s');
       eq('U = −2i' + exp('iφ') + 's [2 cos(φ − θ) + l₂]', 'V = 2' + exp('iφ') + '(cos φ + l₂c)');
       eq('τ = V/U, <span class="reim">X = 0, Y = 1/[s(1 + 4s²)]</span>', '<span class="reim">dY/dθ</span> = −c(1 + 12s²)/[s²(1 + 4s²)²] < 0');
-      p('Each admissible ratio determines θ uniquely. The dimension drops from 1 to 0. For the illustrated square, <span class="reim">Y</span> = 1 gives');
+      p('Each admissible ratio determines θ uniquely. The dimension drops from 1 to 0. For the square case, <span class="reim">Y</span> = 1 gives');
       eq('(2s − 1)(2s² + s + 1) = 0 ⇒ θ = π/6');
       p('S₅ traces an arc of the unit circle. Fixing the square leaves a single point.');
       eq('S₅ = ' + exp('iθ') + ', x² + y² = 1', '<span class="reim">Y</span> = 1 ⇒ (x, y) = (√3/2, 1/2)');
@@ -3781,7 +3784,7 @@ function chart(f,locked){
    if(complex)dot(px,Y(g.tau[0]),3.8,'#b26932','white');
    caption=complex?'<span style="color:#b26932">X</span> <span style="color:#086f67">Y</span>':r.id===13?'<span class="reim">Y</span> = 3':r.id===19?'<span class="reim">Y</span> = 1 / [sin α₁ (1 + 4 sin² α₁)]':'<span class="reim">Y</span> = '+fmt(g.tau[1]);
    xy=(x,y)=>({p:toParam(r,clip(inv(x,y)[0],a+.001*(b-a),b-.001*(b-a)))});
-   hint=r.id===19?'The aspect ratio decreases strictly. The domain is square at α₁ = 30°.':r.id===13?'The ratio stays at 3. Fixing the rectangle leaves α₁ free.':'Horizontal axis · '+r.names[0]+(r.id>=24?' on the scale t/(1+t).':'');
+   hint=r.id===19?'The marked height Y decreases strictly. The rectangle is a square at α₁ = 30°.':r.id===13?'The ratio stays at 3. Fixing the rectangle leaves α₁ free.':'Horizontal axis · '+r.names[0]+(r.id>=24?' on the scale t/(1+t).':'');
   }else{
    const pts=[...flat.map(k=>k.marker),g.marker],xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);
    let a=Math.min(...xs),b=Math.max(...xs),c=Math.min(...ys),d=Math.max(...ys);
@@ -3826,7 +3829,7 @@ function chart(f,locked){
 return {chart};
 })();
 modules['oned'] = (() => {
-// Vertex charts from §7.6. Apply the same similarity to every vertex.
+// Vertex charts from Appendix B.6. Apply the same similarity to every vertex.
 // Entries are (origin, positive real direction, moving vertex), numbered as in the paper.
 const curveCharts = {
   6:[1,2,3], 8:[1,2,3], 7:[4,5,1], 20:[4,5,1], 22:[4,5,1],
@@ -4184,7 +4187,7 @@ const t={
  "locked": "Domain fixed",
  "chart": "Drag on the graph to vary α₁",
  "none": "Fixed angle",
- "sample": "Fig. ",
+ "sample": "Fig. 2 · ",
  "saveok": "Exported",
  "dual": "Compare",
  "all": "All 25 families",
@@ -4367,28 +4370,28 @@ const rect=(a,b,range,opts={})=>({
 const squarePoint=point(0,1,'i','X = 0, &nbsp;Y = 1','The unit square gives the square torus.');
 const hexPoint=x=>point(x,sqrt3/2,'e<sup>'+(x<0?'2':'')+'πi/3</sup>','X = '+(x<0?'−':'')+'½, &nbsp;Y = √3/2','The 60° and 120° markings differ by a change of basis and give the same hexagonal torus.');
 const lambdaStar=.42342183175353765,lambdaZero=Math.sqrt((2*Math.sqrt(13)-5)/3),lambdaMax=1.4075652169062651;
-const zeroDef='λ₀ = √((2√13 − 5)/3) ≈ 0.858506 &nbsp; (7.11)';
+const zeroDef='λ₀ = √((2√13 − 5)/3) ≈ 0.858506 &nbsp; (B.11)';
 const locations={
  1:{type:'Upper half-plane',range:'<span class="reim">ℍ = {X + iY | Y &gt; 0}</span>',eq:'X ∈ ℝ, &nbsp;Y &gt; 0',span:2.4,note:'Both real coordinates are free. The first period is normalised to 1. The signed ratio t = (S₄ − S₃)/(S₅ − S₁) is −l₃/l₅ for α₄ + α₅ = 2π and l₃/l₅ for α₄ + α₅ = π. At t = 0 the third side collapses.'},
  2:rect(0,Infinity,'Y &gt; 0',{note:'Forgetting the order of the two sides gives ρ = <span class="reim">max(Y, 1/Y)</span> ∈ [1, ∞). The signed ratio t = −S₂/(1 + W), with W = S₁, is −l₂/l₄ for α₃ + α₅ = 2π and l₂/l₄ for α₃ + α₅ = π. At t = 0 the second side collapses.'}),
  17:squarePoint,4:squarePoint,16:hexPoint(-.5),18:hexPoint(-.5),5:hexPoint(.5),
- 6:{type:'Two cubic arcs',num:'7.5',span:2.1,range:'1 + x + i(2 − x)√(x/(1 − x))',lim:'1/5 &lt; x &lt; 1, &nbsp;x ≠ 1/2',eq:'(X − 1)|τ − 3|² = Y²',extra:'6/5 &lt; X &lt; 2, X ≠ 3/2',coord:'x',note:'Here <span class="reim">x = X − 1</span>. At <span class="reim">(X, Y)</span> = (3/2, 3/2), the only possible angle in the branch range is α₂ = π/6, which gives α₃ = π. The endpoint <span class="reim">X = 6/5</span> would require α₂ = π/2 and hence α₄ = π. The two open arcs lie on the same cubic.'},
+ 6:{type:'Two cubic arcs',num:'B.5',span:2.1,range:'1 + x + i(2 − x)√(x/(1 − x))',lim:'1/5 &lt; x &lt; 1, &nbsp;x ≠ 1/2',eq:'(X − 1)|τ − 3|² = Y²',extra:'6/5 &lt; X &lt; 2, X ≠ 3/2',coord:'x',note:'Here <span class="reim">x = X − 1</span>. At <span class="reim">(X, Y)</span> = (3/2, 3/2), the only possible angle in the branch range is α₂ = π/6, which gives α₃ = π. The endpoint <span class="reim">X = 6/5</span> would require α₂ = π/2 and hence α₄ = π. The two open arcs lie on the same cubic.'},
  9:rect(2/sqrt3,2,'2/√3 &lt; Y &lt; 2<br>Y ≠ 7√2/6',{gap:7*Math.SQRT2/6,note:'The missing height 7√2/6 corresponds to α₁ = π/2 and hence α₃ = π. At the upper endpoint <span class="reim">Y</span> = 2, the length l₅ vanishes.'}),
- 24:rect(lambdaStar,2*sqrt3,'λ<sub>∗</sub> &lt; Y &lt; 2√3',{num:'7.6',extra:'λ<sub>∗</sub> ≈ 0.423421',definition:'λ<sub>∗</sub> = (5 − 1/t<sub>∗</sub>²)√(1 − 1/(4t<sub>∗</sub>²)) ≈ 0.423421 &nbsp; (7.6)',note:'Here t<sub>∗</sub> is the unique root of t³ + 5t² − t − 1 = 0 in (1/2, 1). At this endpoint S₁ lies in the interior of S₃S₄.'}),
+ 24:rect(lambdaStar,2*sqrt3,'λ<sub>∗</sub> &lt; Y &lt; 2√3',{num:'B.6',extra:'λ<sub>∗</sub> ≈ 0.423421',definition:'λ<sub>∗</sub> = (5 − 1/t<sub>∗</sub>²)√(1 − 1/(4t<sub>∗</sub>²)) ≈ 0.423421 &nbsp; (B.6)',note:'Here t<sub>∗</sub> is the unique root of t³ + 5t² − t − 1 = 0 in (1/2, 1). At this endpoint S₁ lies in the interior of S₃S₄.'}),
  7:rect(0,8/(3*sqrt3),'0 &lt; Y ≤ 8/(3√3)',{closed:true,note:'The upper endpoint is attained when sin α₅ = 1/√3. The excluded angle α₅ = arccos((1 − √5)/2) gives α₁ = π, but a second, admissible shape has the same period ratio.'}),
- 19:rect(1/(2*sqrt3),Infinity,'Y &gt; 1/(2√3)',{note:'This rectangle is a square precisely at α₁ = π/6, the initial setting here. The example in Figure 2 uses α₁ = 2π/15.'}),
+ 19:rect(1/(2*sqrt3),Infinity,'Y &gt; 1/(2√3)',{note:'Figure 2 uses α₁ = 2π/15 (24°). The rectangle is a square precisely at α₁ = π/6 (30°).'}),
  8:rect(0,4/3,'0 &lt; Y &lt; 4/3',{note:'The excluded upper endpoint requires α₂ = π/2, giving α₃ = π.'}),
- 25:{type:'Cubic arc',num:'7.7',span:.85,range:'<span class="fr"><span>q − 1/q + 6i</span><span>q + 8 + 3i</span></span>',lim:'1 &lt; q &lt; 1 + √2',eq:'(3X + 8Y − 3)|τ − 2|² = 24Y²',extra:'Y &lt; 6 − 3X − 8Y &lt; (1 + √2)Y',coord:'q',note:'Here <span class="reim">q = (6 − 3 X − 8 Y)/Y</span>.'},
- 10:{type:'Quartic arc',num:'7.8',span:1.58,range:'−3/2 + <span class="fr"><span>3i(7 − u²)</span><span>2(9 − u² + 2iu)</span></span>',lim:'−1 &lt; u &lt; 1',eq:'(3 + 32Y − 12|τ + 3/2|²)|τ + 3/2|² = 24Y²',extra:'3|X + 3/2| &lt; 3Y − 2|τ + 3/2|²',coord:'u',note:'The ratio determines u = 3(X + 3/2)/(3Y − 2|τ + 3/2|²).'},
+ 25:{type:'Cubic arc',num:'B.7',span:.85,range:'<span class="fr"><span>q − 1/q + 6i</span><span>q + 8 + 3i</span></span>',lim:'1 &lt; q &lt; 1 + √2',eq:'(3X + 8Y − 3)|τ − 2|² = 24Y²',extra:'Y &lt; 6 − 3X − 8Y &lt; (1 + √2)Y',coord:'q',note:'Here <span class="reim">q = (6 − 3 X − 8 Y)/Y</span>.'},
+ 10:{type:'Quartic arc',num:'B.8',span:1.58,range:'−3/2 + <span class="fr"><span>3i(7 − u²)</span><span>2(9 − u² + 2iu)</span></span>',lim:'−1 &lt; u &lt; 1',eq:'(3 + 32Y − 12|τ + 3/2|²)|τ + 3/2|² = 24Y²',extra:'3|X + 3/2| &lt; 3Y − 2|τ + 3/2|²',coord:'u',note:'The ratio determines u = 3(X + 3/2)/(3Y − 2|τ + 3/2|²).'},
  20:rect(sqrt3,Infinity,'Y &gt; √3',{span:5.25}),
  22:rect(sqrt3,Math.sqrt(5+2*Math.sqrt(5)),'√3 &lt; Y &lt; √(5 + 2√5)'),
- 11:rect(lambdaZero,Math.sqrt(8*sqrt3)/3,'λ₀ &lt; Y &lt; √(8√3)/3',{num:'7.11',extra:'λ₀ ≈ 0.858506',definition:zeroDef}),
- 12:rect(lambdaZero,lambdaMax,'λ₀ &lt; Y ≤ λ<sub>max</sub>',{num:'7.11–12',closed:true,extra:'λ₀ ≈ 0.858506<br>λ<sub>max</sub> ≈ 1.407565',definition:zeroDef+'<br>λ<sub>max</sub> = 2σ(1 + σ)(5 − 8σ²) / ((1 + 2σ)²√(1 − σ²)) ≈ 1.407565 &nbsp; (7.12)',note:'The upper endpoint is included. Here σ is the unique root of 16σ⁵ + 8σ⁴ − 14σ³ − 19σ² − 5σ + 5 = 0 in (1/4, 1/2).'}),
+ 11:rect(lambdaZero,Math.sqrt(8*sqrt3)/3,'λ₀ &lt; Y &lt; √(8√3)/3',{num:'B.11',extra:'λ₀ ≈ 0.858506',definition:zeroDef}),
+ 12:rect(lambdaZero,lambdaMax,'λ₀ &lt; Y ≤ λ<sub>max</sub>',{num:'B.11–B.12',closed:true,extra:'λ₀ ≈ 0.858506<br>λ<sub>max</sub> ≈ 1.407565',definition:zeroDef+'<br>λ<sub>max</sub> = 2σ(1 + σ)(5 − 8σ²) / ((1 + 2σ)²√(1 − σ²)) ≈ 1.407565 &nbsp; (B.12)',note:'The upper endpoint is included. Here σ is the unique root of 16σ⁵ + 8σ⁴ − 14σ³ − 19σ² − 5σ + 5 = 0 in (1/4, 1/2).'}),
  21:rect(1/Math.sin(2*Math.PI/5),sqrt3,'csc(2π/5) &lt; Y &lt; √3'),
  13:point(0,3,'3i','X = 0, &nbsp;Y = 3','This rectangular torus covers the square torus three times. The common scale factor cancels, leaving α₁ free. The excluded value α₁ = π/2 gives α₂ = π. Every admissible value gives τ = 3i.'),
  23:rect(1,(3+Math.SQRT2)/4,'1 &lt; Y &lt; (3 + √2)/4'),
  3:hexPoint(-.5),
- 14:{...point(...tauStar,'τ<sub>∗</sub>','τ<sub>∗</sub> = X<sub>∗</sub> + iY<sub>∗</sub>','This oblique torus has no rectangular or rhombic period basis. Its reduced representative is −1/(1 + τ<sub>∗</sub>).'),num:'7.13',extra:'τ<sub>∗</sub> ≈ −1.423333 + 0.846533i',definition:'τ<sub>∗</sub> = −(79 + 9s + 6ic(9 + 2s)) / (2(25 + 8s)) &nbsp; (7.13)<br>s = (√57 − 3)/8, &nbsp; c = −√(1 − s²)'},
+ 14:{...point(...tauStar,'τ<sub>∗</sub>','τ<sub>∗</sub> = X<sub>∗</sub> + iY<sub>∗</sub>','This oblique torus has no rectangular or rhombic period basis. Its reduced representative is −1/(1 + τ<sub>∗</sub>).'),num:'B.13',extra:'τ<sub>∗</sub> ≈ −1.423333 + 0.846533i',definition:'τ<sub>∗</sub> = −(79 + 9s + 6ic(9 + 2s)) / (2(25 + 8s)) &nbsp; (B.13)<br>s = (√57 − 3)/8, &nbsp; c = −√(1 − s²)'},
  15:point(0,1.5*(1+sqrt3),'(3/2)(1 + √3)i','X = 0, &nbsp;Y = 3(1 + √3)/2','Closure fixes the pentagon. Its twelve tiles give a nonsquare rectangular torus.')
 };
 const arcCoord=(id,[x,y])=>id===6?x-1:id===25?(6-3*x-8*y)/y:3*(x+1.5)/(3*y-2*((x+1.5)**2+y*y));
@@ -4603,7 +4606,7 @@ const modularDomain=(()=>{
  }
  return {update};
 })();
-const periodBlock='<section class="periodBlock"><div class="periodHead"><strong>Marked fundamental domain</strong><div><button class="periodTable" title="Exact range, equation and torus">Table 6 <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M3 11 11 3M4 3h7v7"/></svg></button><button class="periodFocus" hidden title="Enlarge the attainable locus">Focus</button><button class="periodMinus" aria-label="Zoom out on the period map">−</button><button class="periodPlus" aria-label="Zoom in on the period map">+</button><button class="periodFit" aria-label="Fit the marked parallelogram" title="Fit the marked parallelogram">'+svg('reset',16)+'</button></div></div><div class="xyRead"></div><div class="periodPair"><div class="pfig"><svg class="periodGraph" role="group" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 247" tabindex="0"></svg><div class="periodHint"></div></div><div class="periodMath"><div class="pinfo"></div><div class="pedit"></div><button class="pother" hidden>Other pentagon</button></div></div></section>';
+const periodBlock='<section class="periodBlock"><div class="periodHead"><strong>Marked fundamental domain</strong><div><button class="periodTable" title="Exact range, equation and torus">Table 7 <svg width="12" height="12" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.45"><path d="M3 11 11 3M4 3h7v7"/></svg></button><button class="periodFocus" hidden title="Enlarge the attainable locus">Focus</button><button class="periodMinus" aria-label="Zoom out on the period map">−</button><button class="periodPlus" aria-label="Zoom in on the period map">+</button><button class="periodFit" aria-label="Fit the marked parallelogram" title="Fit the marked parallelogram">'+svg('reset',16)+'</button></div></div><div class="xyRead"></div><div class="periodPair"><div class="pfig"><svg class="periodGraph" role="group" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 247" tabindex="0"></svg><div class="periodHint"></div></div><div class="periodMath"><div class="pinfo"></div><div class="pedit"></div><button class="pother" hidden>Other pentagon</button></div></div></section>';
 const pointStr=([x,y])=>x.toFixed(3)+','+y.toFixed(3);
 function plotFrame(f){
  const [x,y]=f.g.tau,d=locations[f.r.id];
@@ -4850,7 +4853,7 @@ function periodDetails(f){
  const pts=Array.from({length:81},(_,i)=>{const x=-.5+i/80;return pointStr([X(x),Y(Math.sqrt(1-x*x))])}).join(' ');
  const diagram='<svg viewBox="0 0 310 242" role="img" aria-label="Reduced torus in the modular fundamental domain" style="max-width:320px;margin:auto;width:100%"><polygon fill="#dcf1ed" stroke="#087871" stroke-width="1.7" points="'+X(-.5)+',13 '+pts+' '+X(.5)+',13"/><path stroke="#708994" stroke-dasharray="4 4" d="M155 12V227"/><circle cx="'+X(x)+'" cy="'+Y(y)+'" r="6" fill="#841d3c" stroke="white" stroke-width="1.5"/><g font-family="Cambria Math,serif" font-size="16" fill="#204459"><text x="'+(X(x)+10)+'" y="'+(Y(y)+3)+'" fill="#841d3c">τ<tspan dy="4" font-size="11">ℱ</tspan></text><text x="'+(X(-.5)-4)+'" y="'+(Y(Math.sqrt(.75))+19)+'" text-anchor="end">−½</text><text x="'+(X(.5)+4)+'" y="'+(Y(Math.sqrt(.75))+19)+'">½</text><text x="155" y="'+(Y(1)+22)+'" text-anchor="middle">i</text><text x="20" y="35">ℱ</text></g></svg>';
  const note=d.point?'The marked period is fixed. '+(r.dim?'The pentagon retains '+r.after+' free '+(r.after===1?'parameter':'parameters')+'.':'The pentagon is rigid.'):r.id===1?'The shaded half-plane is the attainable set.':'Open circles mark excluded values. Filled endpoints are attained.';
- show('Table 6 · Marked periods and tori','<div class="sheet"><div class="deriv">'+symbol(r)+'<span class="math">N = '+r.n+'</span>'+dimension(r)+'</div><p>In the marked basis (1, τ), <span class="reim">τ = X + iY with Y &gt; 0</span>. The vertices are 0, 1, 1 + τ and τ.</p><div class="pfull"><div class="xyRead">'+coordinateBar(r,g.tau)+'</div>'+periodMath(d,r)+(r.dim===1?'<div class="pmath xyExpr" style="margin-top:8px">'+limits(r)+'</div>':'')+'</div>'+(d.definition?'<div class="eq">'+d.definition+'</div>':'')+'<p>'+note+' '+(d.note||'')+'</p><div class="pdetail"><div><h3>'+a.type+' torus</h3><div class="pmath">T<sub>τ</sub> = ℂ / (ℤ + τℤ)<br>τ = '+shortTau(g.tau)+'<br>τ<sub>ℱ</sub> = '+shortTau(a.tau)+'</div><p>Changing to a reduced basis puts the same torus in ℱ, where τ<sub>ℱ</sub> = X<sub>ℱ</sub> + iY<sub>ℱ</sub>, |X<sub>ℱ</sub>| ≤ ½ and |τ<sub>ℱ</sub>| ≥ 1.</p>'+(f.cover?'<p>The separate gluing view uses your selected basis or cover, with τ′ = '+shortTau(view.tau)+'.</p>':'')+'</div>'+diagram+'</div></div>')
+ show('Table 7 · Marked periods and tori','<div class="sheet"><div class="deriv">'+symbol(r)+'<span class="math">N = '+r.n+'</span>'+dimension(r)+'</div><p>In the marked basis (1, τ), <span class="reim">τ = X + iY with Y &gt; 0</span>. The vertices are 0, 1, 1 + τ and τ.</p><div class="pfull"><div class="xyRead">'+coordinateBar(r,g.tau)+'</div>'+periodMath(d,r)+(r.dim===1?'<div class="pmath xyExpr" style="margin-top:8px">'+limits(r)+'</div>':'')+'</div>'+(d.definition?'<div class="eq">'+d.definition+'</div>':'')+'<p>'+note+' '+(d.note||'')+'</p><div class="pdetail"><div><h3>'+a.type+' torus</h3><div class="pmath">T<sub>τ</sub> = ℂ / (ℤ + τℤ)<br>τ = '+shortTau(g.tau)+'<br>τ<sub>ℱ</sub> = '+shortTau(a.tau)+'</div><p>The reduced ratio τ<sub>ℱ</sub> = X<sub>ℱ</sub> + iY<sub>ℱ</sub> is the unique representative in ℱ<sup>∗</sup> (Figure 5(a)). It satisfies −½ ≤ X<sub>ℱ</sub> &lt; ½ and |τ<sub>ℱ</sub>| ≥ 1, with X<sub>ℱ</sub> ≤ 0 on the unit circle.</p>'+(f.cover?'<p>The separate gluing view uses your selected basis or cover, with τ′ = '+shortTau(view.tau)+'.</p>':'')+'</div>'+diagram+'</div></div>')
 }
 
 const dimension=r=>'<span class="badge"><span class="dim">'+L('fixed')+'</span><b>'+r.dim+' → '+r.after+'</b></span>';
@@ -4862,7 +4865,7 @@ function coverLabels(f){
 const slot=(f)=>(f.idx?'Right':'Left');
 // The two angle conditions of the rectangular four-dimensional family share
 // the signed coordinate t.
-const initialValues=(r,ref)=>r.id===2?{im:.75,t:-1,u:-.1,v:-.25}:preset(r,ref);
+const initialValues=preset;
 const chartLabel=(r,k)=>r.names[r.keys.indexOf(k)];
 const isAngle=(r,k)=>k==='a'||k==='p'&&r.angle;
 const blocked=(f,k)=>locked&&(f.r.dim===1&&f.r.rank>0||['x','y','im'].includes(k));
@@ -4923,7 +4926,7 @@ function signedRatioPanel(f){
    <div class="srGrid">
     <svg viewBox="0 0 294 230" role="img" aria-label="Illustration of the signed ratio"></svg>
     <div>
-     <div class="srMode">Independent example · Section 7.1</div>
+     <div class="srMode">Independent example · Appendix B.1</div>
      <div class="srEquation">τ = i, &nbsp; W = ${second?'−1/2 − i/4':'(1 + i)/4'}</div>
      <p>Drag <i>t</i> to move ${moving} along the dashed line. The main tiling stays fixed.</p>
      <div class="srVal"><output></output><span class="srMode">−1 &lt; t &lt; 1</span></div>
@@ -4995,17 +4998,18 @@ function displayControls(f){
   btn.onclick=()=>f.playing===k?pause(f):play(f,k);
  }
  get('.limits').innerHTML=limits(r);
- const keys=r.id===2?[]:r.id===13?['n14','c13']:r.refs;
+ const keys=r.refs;
  const presets=keys.map((key,i)=>{
   let v=preset(r,key);
-  const txt=r.dim===1?shown(r,'p',v.p):r.dim===2?shown(r,'a',v.a):L('sample')+(i+1);
-  return '<button data-ref="'+key+'">'+txt+'</button>';
+  const txt=r.id===24?'Fig. 6 · 2 + 3√2':r.id===25?'Fig. 6 · 4':r.dim===1?shown(r,'p',v.p):r.dim===2?shown(r,'a',v.a):L('sample')+(i+1+(r.id===2?3:0));
+  const panel=1+i+rows.slice(0,rows.indexOf(r)).reduce((sum,row)=>sum+row.refs.length,0);
+  return '<button data-ref="'+key+'" title="Figure 2 · Panel '+panel+'">'+txt+'</button>';
  }).join('');
  get('.quick').innerHTML=(r.dim?presets:'')+(r.id===19?'<button data-alt="45">45°</button>':'')+'<button class="companion" hidden>'+L('other')+'</button>';
  get('.quick').querySelectorAll('[data-ref]').forEach(b=>b.onclick=()=>{
    pause(f);const ref=b.dataset.ref,nv=preset(r,ref);
    if(locked&&r.rank)for(const k of r.keys)if(blocked(f,k))nv[k]=f.v[k];
-   if(!change(f,nv,locked?f.ref:ref))notice(L('err'))
+   if(!change(f,nv,ref))notice(L('err'))
  });
  if(r.id===19)get('[data-alt]').onclick=()=>{pause(f);change(f,{p:45})};
  get('.companion').onclick=()=>{pause(f);if(f.mate!=null)change(f,{p:f.mate})};
@@ -5027,7 +5031,7 @@ function sync(f){
  }
  get('.quick').querySelectorAll('[data-ref]').forEach(b=>{
    let v0=preset(r,b.dataset.ref),sel=r.keys.every(k=>Math.abs(v0[k]-v[k])<1e-7);
-   b.disabled=locked&&r.rank>0&&r.dim===1&&!sel;b.classList.toggle('active',sel)
+   b.disabled=locked&&r.rank>0&&r.dim===1&&!sel;b.classList.toggle('active',sel);b.setAttribute('aria-pressed',String(sel))
  });
  if(r.id===19){get('[data-alt]').disabled=locked;get('[data-alt]').classList.toggle('active',v.p===45)}
  f.mate=mate(r,v,f.g);get('.companion').hidden=!locked||f.mate===null;
@@ -5037,7 +5041,8 @@ function paint(f,rendering=null){
  get('.image').innerHTML=view.main;get('.flat').innerHTML=view.flat;
  const k=kind(g.tau),ratio=fmt(g.tau[1],4);
  get('.cell').innerHTML=glyph(k)+group(k)+([1,2].includes(k)?' · 1 ∶ '+ratio:'');
- get('.tau').innerHTML='<i>τ</i> = <span>'+tauText(g.tau)+'</span>';
+ const exact=r.id===24&&f.v.p===preset(r).p?'3<i>i</i>/√2':r.id===25&&f.v.p===preset(r).p?'(66 + 111<i>i</i>)/218':null;
+ get('.tau').innerHTML='<i>τ</i> = <span>'+(exact||tauText(g.tau))+'</span>';
  get('.image').setAttribute('aria-label',L('fd')+' · '+group(k)+' · N = '+r.n);
  get('.flat').setAttribute('aria-label',L('note'));
  get('.flat').setAttribute('viewBox',view.crop.join(' '));
@@ -5240,7 +5245,7 @@ function show(title,content){
  $('#details').scrollTop=0
 }
 function catalogue(idx){
- let content='<div class="catalogue"><small>'+'Table 1 · Fundamental domains and dimensions'+'</small><div class="switch"'+(dual?'':' hidden')+'>'+displayed().map(f=>'<button data-slot="'+f.idx+'" aria-pressed="'+(f.idx===idx)+'">'+slot(f)+' '+symbol(f.r)+'</button>').join('')+'</div></div>';
+ let content='<div class="catalogue"><small>'+'Tables 1 and 7 · Fundamental domains and dimensions'+'</small><div class="switch"'+(dual?'':' hidden')+'>'+displayed().map(f=>'<button data-slot="'+f.idx+'" aria-pressed="'+(f.idx===idx)+'">'+slot(f)+' '+symbol(f.r)+'</button>').join('')+'</div></div>';
  for(const k of [0,1,2,3]){
   const arr=rows.filter(r=>r.kind===k);
   content+='<h3 class="glabel">'+glyph(k)+group(k)+'</h3><div class="group">'+arr.map(r=>'<button class="systembtn '+(frames[idx].r===r?'active':'')+'" data-id="'+r.id+'">'+symbol(r)+'<span class="info2"><small><i>N</i> = '+r.n+'</small><b>'+r.dim+' → '+r.after+'</b></span></button>').join('')+'</div>';
@@ -5268,7 +5273,7 @@ $('#lock').onclick=()=>{
 };
 $('#solid').onclick=()=>{dashed=false;refresh()};$('#dashed').onclick=()=>{dashed=true;refresh()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)frames.forEach(pause)});
-frames.forEach((f,i)=>loadFamily(f,systems[initial[i]]||systems[[19,13][i]]));
+frames.forEach((f,i)=>loadFamily(f,systems[initial[i]]||systems[[24,25][i]]));
 layout();
 const watcher=new ResizeObserver(()=>{for(const f of displayed())if(f.r.dim)chart(f,locked)});
 frames.forEach(f=>watcher.observe(f.get('.chart')));
